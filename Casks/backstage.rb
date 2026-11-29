@@ -1,6 +1,6 @@
 cask "backstage" do
-  version "1.5.0"
-  sha256 "c84260b97d50a18ff0adcca097eadfbe6708145bbcc67af156d79ef129e31745"
+  version "1.5.1"
+  sha256 "8ece6e2a30b1c32e919d35d1c68199678b8a7257bab58f020cadc8e48e72894b"
 
   url "https://github.com/andrewfitz/backstage/releases/download/v#{version}/Backstage-#{version}.dmg"
   name "Backstage"
