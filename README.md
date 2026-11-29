@@ -1,46 +1,40 @@
 # andrewfitz/tap
 
-Homebrew formulae and casks for my macOS apps.
+Homebrew casks for my macOS apps.
 
 ```bash
 brew tap andrewfitz/tap
-brew install backstage          # or: brew install andrewfitz/tap/backstage
+brew install --cask backstage   # or: brew install --cask andrewfitz/tap/backstage
 brew install --cask redlight    # or: brew install --cask andrewfitz/tap/redlight
 ```
 
 | Name | Kind | What it is |
 |---|---|---|
-| [backstage](https://github.com/andrewfitz/backstage) | formula | Lets coding agents launch, screenshot, inspect and operate macOS apps on an invisible display, without touching your screen, cursor, focus, Dock or speakers. |
+| [backstage](https://github.com/andrewfitz/backstage) | cask | A hidden display for your Mac: coding agents launch, screenshot and operate apps there without touching your screen, cursor, focus, Dock or speakers, and you can send your own apps there. |
 | [redlight](https://github.com/andrewfitz/redlight) | cask | A lightweight blue light screen filter with multi-monitor support. |
 
-Homebrew asks you to trust third-party taps the first time. backstage has prebuilt bottles for
-macOS 15 and later on Apple Silicon; other Macs build it from source, which needs Xcode.
-Redlight is signed and notarized, and updates itself (Sparkle), so `brew upgrade` leaves it to
-the app.
+Homebrew asks you to trust third-party taps the first time. Both apps are signed and notarized,
+and update themselves (Sparkle), so `brew upgrade` leaves them to the apps.
 
 ## backstage
 
-```bash
-backstage doctor      # check permissions
-backstage install     # skills for Claude Code, Codex, Grok, Cursor and OpenCode (--hooks: also the hook)
-```
-
-After `brew upgrade backstage`, restart the daemon so it runs the new version (this quits the
-apps agents have open backstage):
+Open Backstage once (it lives in the menu bar), then:
 
 ```bash
-backstage stop --all && backstage start
+backstage doctor            # asks for Backstage's permissions and checks them
+backstage install --hooks   # skill and hook for Claude Code, Codex, Grok, Cursor and OpenCode
 ```
 
-If you installed from the old `andrewfitz/backstage` tap, `brew update` moves backstage here.
+The cask also puts the `backstage` command in your PATH.
+
+**From the `backstage` formula** (1.4 and earlier): `brew update` replaces it with the cask, or,
+if your Homebrew asks you to trust taps, prints the two commands to do it. Then run
+`brew uninstall --formula --force backstage` and `backstage stop --all && backstage start`, and
+grant Backstage its permissions. If you installed from the old `andrewfitz/backstage` tap,
+`brew update` moves you here too.
 
 ## Releasing
 
-- **Formula (backstage):** open a pull request that bumps `url` and `sha256` in
-  `Formula/backstage.rb` and drops its `bottle` block (or run
-  `brew bump-formula-pr --no-fork andrewfitz/tap/backstage --version X.Y.Z`). CI builds the
-  bottles; when it's green, run the **brew pr-pull** workflow with the PR number to publish
-  them and merge.
-- **Cask (redlight):** bump `version` and `sha256` in `Casks/redlight.rb` in a pull request
-  (or `brew bump-cask-pr --no-fork andrewfitz/tap/redlight --version X.Y.Z`) and merge it once
-  CI is green. The daily **brew bump** workflow also opens these PRs when a new release appears.
+Bump `version` and `sha256` in the cask in a pull request (or
+`brew bump-cask-pr --no-fork andrewfitz/tap/<name> --version X.Y.Z`) and merge it once CI is
+green. The daily **brew bump** workflow also opens these PRs when a new release appears.
